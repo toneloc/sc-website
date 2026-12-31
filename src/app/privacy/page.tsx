@@ -384,7 +384,7 @@ export default function PrivacyPage() {
                   href={siteConfig.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:underline font-medium"
+                  className="text-[#F7931A] hover:underline font-medium"
                 >
                   {siteConfig.githubUrl}
                 </a>

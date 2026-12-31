@@ -100,7 +100,27 @@ export const GetStartedSection: React.FC = () => {
 
                   {/* Description */}
                   <p className="text-sm sm:text-base text-zinc-600 dark:text-[#86868b] leading-relaxed max-w-sm">
-                    {step.description}
+                    {step.linkText &&
+                    step.linkHref &&
+                    step.description.includes(step.linkText) ? (
+                      <>
+                        {step.description.split(step.linkText)[0]}
+                        <a
+                          href={step.linkHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-[#C6720D] dark:text-[#F7931A] hover:underline underline-offset-4"
+                        >
+                          {step.linkText}
+                        </a>
+                        {step.description
+                          .split(step.linkText)
+                          .slice(1)
+                          .join(step.linkText)}
+                      </>
+                    ) : (
+                      step.description
+                    )}
                   </p>
 
                   {/* Contextual platform details for Step 1 */}

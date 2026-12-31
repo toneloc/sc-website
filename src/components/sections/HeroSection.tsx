@@ -40,7 +40,7 @@ export const HeroSection: React.FC = () => {
       data-section="hero"
       className="min-h-[100vh] w-full overflow-hidden bg-white dark:bg-black transition-colors duration-300 relative"
     >
-      <main className="mx-auto pt-16 sm:pt-24 md:pt-32 text-center relative px-4">
+      <div className="mx-auto pt-16 sm:pt-24 md:pt-32 text-center relative px-4">
         {/* Splash App Icon to Header Animation */}
         <div className="relative">
           <motion.div
@@ -260,7 +260,7 @@ export const HeroSection: React.FC = () => {
             />
           </motion.div>
         </div>
-      </main>
+      </div>
     </section>
   );
 };

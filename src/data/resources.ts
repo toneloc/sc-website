@@ -1,4 +1,5 @@
 import { ResourceLinkItem } from '@/types/content';
+import { siteConfig } from './siteConfig';
 
 export const resourcesData: ResourceLinkItem[] = [
   {
@@ -53,7 +54,7 @@ export const resourcesData: ResourceLinkItem[] = [
     id: 'github-repo',
     title: 'GitHub Repository',
     linkText: 'Stable Channels GitHub',
-    href: 'https://github.com/toneloc/stable-channels',
+    href: siteConfig.githubUrl,
     description:
       'Access the GitHub repository for Stable Channels to view the source code and contribute.',
   },
@@ -61,7 +62,7 @@ export const resourcesData: ResourceLinkItem[] = [
     id: 'telegram-group',
     title: 'Telegram Group',
     linkText: 'Join the Stable Channels Telegram',
-    href: 'https://t.co/2HNMQciSM2',
+    href: siteConfig.telegramUrl,
     description:
       'Join the Telegram group to discuss and stay updated on Stable Channels.',
   },

@@ -35,11 +35,15 @@ export const FaqSection: React.FC = () => {
         id: faq.id,
         question: faq.question,
         answer: faq.answer,
+        linkText: faq.linkText,
+        linkHref: faq.linkHref,
       })),
       ...faqsData.map((faq) => ({
         id: faq.id,
         question: faq.question,
         answer: faq.answer,
+        linkText: faq.linkText,
+        linkHref: faq.linkHref,
       })),
     ],
     []

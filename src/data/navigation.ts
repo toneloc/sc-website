@@ -48,10 +48,10 @@ export const footerSections: FooterSection[] = [
     title: 'Product',
     iconName: 'zap',
     links: [
-      { label: 'Features', href: '#features' },
-      { label: 'How It Works', href: '#how-it-works' },
-      { label: 'Continuous Settlement', href: '#how-it-works' },
-      { label: 'Get Started', href: '#get-started' },
+      { label: 'Features', href: '/#features' },
+      { label: 'How It Works', href: '/#how-it-works' },
+      { label: 'Continuous Settlement', href: '/#how-it-works' },
+      { label: 'Get Started', href: '/#get-started' },
     ],
   },
   {
@@ -85,7 +85,7 @@ export const footerSections: FooterSection[] = [
         href: siteConfig.telegramUrl,
         isExternal: true,
       },
-      { label: 'FAQ', href: '#faqs-2' },
+      { label: 'FAQ', href: '/#faqs-2' },
     ],
   },
   {

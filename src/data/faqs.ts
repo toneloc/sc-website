@@ -51,12 +51,6 @@ export const faqsData: FaqItem[] = [
       'Risks include extreme Bitcoin price volatility, node outages, and the possibility of non-cooperative channel partners. Proper risk management, using reputable channel partners, and frequent settlement can help mitigate these risks.',
   },
   {
-    id: 'faq-9',
-    question: 'What happens if the price of Bitcoin drops significantly?',
-    answer:
-      'If the BTC price drops more than 50%, the channel may not have enough capacity to maintain stability. Cooperative actors may need to splice in additional funds to continue the agreement.',
-  },
-  {
     id: 'faq-10',
     question: 'Where can I find more information about Stable Channels?',
     answer:
