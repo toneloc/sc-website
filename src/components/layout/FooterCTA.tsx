@@ -1,6 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { CornerDownLeft } from 'lucide-react';
@@ -8,13 +14,83 @@ import { GithubIcon } from '@/components/ui/Icons';
 import { AppIconModel } from '@/components/3d/AppIconModel';
 import { siteConfig } from '@/data/siteConfig';
 
+const DESKTOP_QUERY = '(min-width: 768px)';
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+function subscribeMediaQuery(query: string, callback: () => void) {
+  const mql = window.matchMedia(query);
+  mql.addEventListener('change', callback);
+  return () => mql.removeEventListener('change', callback);
+}
+
+const subscribeDesktop = (callback: () => void) =>
+  subscribeMediaQuery(DESKTOP_QUERY, callback);
+const getDesktopSnapshot = () => window.matchMedia(DESKTOP_QUERY).matches;
+
+const subscribeReducedMotion = (callback: () => void) =>
+  subscribeMediaQuery(REDUCED_MOTION_QUERY, callback);
+const getReducedMotionSnapshot = () =>
+  window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+const getServerSnapshot = () => false;
+
 export function FooterCTA() {
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getServerSnapshot
+  );
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getServerSnapshot
+  );
+
+  useEffect(() => {
+    if (!isDesktop || isNearViewport) return;
+    const node = ctaRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isDesktop, isNearViewport]);
+
   return (
-    <div className="relative w-full rounded-2xl md:rounded-3xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#121214] overflow-hidden p-6 md:p-12 transition-colors duration-300">
-      {/* 3D App Icon positioned in top right */}
-      <div className="absolute right-6 xl:right-12 md:flex hidden top-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto">
-        <AppIconModel className="w-52 h-52 xl:w-60 xl:h-60 drop-shadow-2xl" />
-      </div>
+    <div
+      ref={ctaRef}
+      className="relative w-full rounded-2xl md:rounded-3xl border border-zinc-200 dark:border-white/[0.08] bg-zinc-50 dark:bg-[#121214] overflow-hidden p-6 md:p-12 transition-colors duration-300"
+    >
+      {/* 3D App Icon mounted only on desktop when near viewport */}
+      {isDesktop && (
+        <div className="absolute right-6 xl:right-12 flex top-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto">
+          {prefersReducedMotion ? (
+            <Image
+              src="/images/app-icon.svg"
+              alt="Stable Channels"
+              width={240}
+              height={240}
+              className="w-52 h-52 xl:w-60 xl:h-60 object-contain drop-shadow-2xl"
+            />
+          ) : (
+            isNearViewport && (
+              <AppIconModel className="w-52 h-52 xl:w-60 xl:h-60 drop-shadow-2xl" />
+            )
+          )}
+        </div>
+      )}
 
       <div className="relative z-10 flex flex-col items-start justify-center max-w-xl">
         <h3 className="tracking-tight font-bold text-2xl md:text-4xl text-left text-zinc-900 dark:text-white">

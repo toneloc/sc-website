@@ -38,7 +38,7 @@ export const BalanceScaleHero: React.FC<BalanceScaleHeroProps> = ({
 
   const [angle, setAngle] = useState(0);
   const [shimmerPos, setShimmerPos] = useState(-0.15);
-  const [isShimmering, setIsShimmering] = useState(true);
+  const [isShimmering, setIsShimmering] = useState(false);
 
   const startTimeRef = useRef<number | null>(null);
   const [playCount, setPlayCount] = useState(0);
@@ -50,6 +50,10 @@ export const BalanceScaleHero: React.FC<BalanceScaleHeroProps> = ({
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
     let animId: number;
 
     const tick = (timestamp: number) => {
@@ -122,10 +126,12 @@ export const BalanceScaleHero: React.FC<BalanceScaleHeroProps> = ({
   const endY = minY + (shimmerPos + bandWidth) * height;
 
   return (
-    <div
+    <button
+      type="button"
       onClick={handleInteraction}
+      aria-label="Replay balance scale animation"
       title="Stable Channels (click to replay)"
-      className={`relative inline-flex items-center justify-center select-none cursor-pointer group ${className}`}
+      className={`relative inline-flex items-center justify-center select-none cursor-pointer group rounded-xl bg-transparent border-0 p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7931A] ${className}`}
       style={{ width: size, height: size * (height / width) }}
     >
       <svg
@@ -240,6 +246,6 @@ export const BalanceScaleHero: React.FC<BalanceScaleHeroProps> = ({
           />
         )}
       </svg>
-    </div>
+    </button>
   );
 };

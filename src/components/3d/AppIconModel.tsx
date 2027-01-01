@@ -125,11 +125,17 @@ export const AppIconModel: React.FC<AppIconModelProps> = ({
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    // Pure autonomous animation loop (constant smooth rotation and floating bounce, unaffected by mouse)
-    let animationFrameId: number;
+    // Pure autonomous animation loop, paused when offscreen to save GPU/battery
+    let animationFrameId: number | null = null;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
     const animate = () => {
+      if (!isMounted || !isVisible) {
+        animationFrameId = null;
+        return;
+      }
+
       animationFrameId = requestAnimationFrame(animate);
 
       const elapsedTime = clock.getElapsedTime();
@@ -146,12 +152,26 @@ export const AppIconModel: React.FC<AppIconModelProps> = ({
       renderer.render(scene, camera);
     };
 
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && animationFrameId === null) {
+          animate();
+        }
+      },
+      { threshold: 0 }
+    );
+    visibilityObserver.observe(container);
+
     animate();
 
     return () => {
       isMounted = false;
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
 
       if (
         container &&
